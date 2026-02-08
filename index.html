@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>Valentine ❤️</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #FFC0CB;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  h1 {
+    font-size: 2.5em;
+    color: #fff;
+    text-shadow: 2px 2px #e63946;
+    margin-bottom: 40px;
+    opacity: 0;
+    transform: translateY(-50px);
+    transition: all 1.5s ease;
+    z-index: 2;
+  }
+
+  h1.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  button {
+    padding: 12px 25px;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+    margin: 10px;
+    transition: all 0.3s ease;
+    opacity: 0;
+    z-index: 2;
+  }
+
+  button.show {
+    opacity: 1;
+  }
+
+  .yes {
+    background: #e63946;
+    color: white;
+  }
+
+  .no {
+    background: #555;
+    color: white;
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  #surpriseBtn {
+    display: none;
+    background: #f06292;
+    color: white;
+    animation: pulse 1.5s infinite;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+
+  #message {
+    margin-top: 30px;
+    font-size: 1.2em;
+    color: #fff;
+    max-width: 90%;
+    opacity: 0;
+    transition: opacity 2s ease;
+    background: #e63946;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    z-index: 2;
+    word-wrap: break-word;
+  }
+
+  /* Inimi */
+  .heart {
+    position: absolute;
+    color: #e63946;
+    font-size: 20px;
+    animation: fall linear infinite;
+    opacity: 0.8;
+    z-index: 1;
+  }
+
+  @keyframes fall {
+    0% {
+      transform: translateY(-10vh) rotate(0deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(110vh) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  /* Responsive pentru telefoane */
+  @media (max-width: 480px) {
+    h1 {
+      font-size: 1.8em;
+      margin-bottom: 30px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 14px;
+    }
+
+    #message {
+      font-size: 1em;
+      padding: 15px;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<h1 id="title">Arii, will you be my Valentine? ❤️</h1>
+
+<button class="yes" id="yesBtn">Yes</button>
+<button class="no" id="noBtn">No</button>
+<button id="surpriseBtn">Ce o fi oare aici?</button>
+
+<div id="message"></div>
+
+<script>
+  const noBtn = document.getElementById('noBtn');
+  const yesBtn = document.getElementById('yesBtn');
+  const title = document.getElementById('title');
+  const messageDiv = document.getElementById('message');
+  const surpriseBtn = document.getElementById('surpriseBtn');
+
+  // Butonul No fuge
+  noBtn.addEventListener('mouseover', () => {
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+  });
+
+  // Animatie la load
+  window.addEventListener('load', () => {
+    setTimeout(() => title.classList.add('show'), 500);
+    setTimeout(() => {
+      yesBtn.classList.add('show');
+      noBtn.classList.add('show');
+    }, 2000);
+  });
+
+  // Click pe Yes
+  yesBtn.addEventListener('click', () => {
+    surpriseBtn.style.display = 'inline-block';
+    setTimeout(() => surpriseBtn.classList.add('show'), 100);
+    yesBtn.style.display = 'none';
+    noBtn.style.display = 'none';
+  });
+
+  // Click pe surpriza
+  surpriseBtn.addEventListener('click', () => {
+    messageDiv.style.opacity = 1;
+    messageDiv.innerHTML =
+      "hellouu iubita mea, vreau sa ti spun ca esti cea mai buna iubita, o iubita cum mereu mi-am dorit si la care nu as renunta indiferent de greutati, esti speciala si sunt mandru ca esti iubita mea. Sunt foarte fericit că vom fi împreună, unul lângă altul, să te pot ține în brațe, să-mi crească inima când te uiți în ochii mei, în acea minunată zi de 14 februarie. D-abia aștept să te văd, lovee youu ❤️";
+    surpriseBtn.style.display = 'none';
+  });
+
+  // Creeaza inimioare
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.innerHTML = '❤️';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize = (15 + Math.random() * 20) + 'px';
+    heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 8000);
+  }
+
+  setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
